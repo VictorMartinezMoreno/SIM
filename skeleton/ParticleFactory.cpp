@@ -34,7 +34,7 @@ ParticleFactory::ParticleFactory(int maxParticles)
 	}
 
 	//Si la división entera no es exacta, lo que sobre lo creamos en proyectiles (que suele ser la partícula mas usada)
-	for (int i = 0; i < rest; i++) m_particles.at(PROYECTILE).push_back(new Proyectile({ 0,0,0 }, { 0,0,0 }, 0, 0));
+	for (int i = 0; i < rest; i++) m_particles.at(PROYECTILE).push_back(new Proyectile({ 0,0,0 }, { 0,0,0 }, 0.001f, 0));
 }
 
 ParticleFactory::~ParticleFactory() {

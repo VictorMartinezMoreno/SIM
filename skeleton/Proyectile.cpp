@@ -15,11 +15,14 @@ void Proyectile::setMass(float mass) {
 }
 
 void Proyectile::setVel(Vector3D<float> ve) {
-
-	Vector3D<float> ace = a / (vel / velR) * (vel / velR);
-
 	velR = ve;
 	this->vel = velR / velSFactor;
+
+	const float rx = (velR.getX() != 0.f) ? (vel.getX() / velR.getX()) : 0.f;
+	const float ry = (velR.getY() != 0.f) ? (vel.getY() / velR.getY()) : 0.f;
+	const float rz = (velR.getZ() != 0.f) ? (vel.getZ() / velR.getZ()) : 0.f;
+
+	Vector3D<float> ace = { a.getX() * rx * rx, a.getY() * ry * ry, a.getZ() * rz * rz };
 
 	changeMassToSimulate();
 	setAcceleration(ace);
@@ -38,5 +41,9 @@ void Proyectile::changeMassToSimulate() {
 }
 
 void Proyectile::changeAccelerationToSimulate() {
-	a = a * (vel / velR) * (vel / velR);
+	const float rx = (velR.getX() != 0.f) ? (vel.getX() / velR.getX()) : 0.f;
+	const float ry = (velR.getY() != 0.f) ? (vel.getY() / velR.getY()) : 0.f;
+	const float rz = (velR.getZ() != 0.f) ? (vel.getZ() / velR.getZ()) : 0.f;
+
+	a = { a.getX() * rx * rx, a.getY() * ry * ry, a.getZ() * rz * rz };
 }

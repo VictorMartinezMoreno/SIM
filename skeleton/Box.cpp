@@ -10,19 +10,19 @@ bool Box::inArea(const Vector3D<float>& pos) const {
 
 	//Recordamos que damos por hecho que originalmente la fuerza apunta hacia arriba, por lo que la profundidad del campo se da en el ejeY.
 	//Si el punto está fuera, obviamente no se encuentra dentro.
-	if (position.getY() < m_position.getY() - m_depth / 2 || position.getZ() > m_position.getY() + m_depth / 2) {
+	if (position.getY() < m_position.getY() - m_depth / 2 || position.getY() > m_position.getY() + m_depth / 2) {
 		return false;
 	}
 
 	//Si está dentro de este campo, hay que ver en función de su Y si se encuentra en un X,Z que cubra el area de la figura.
 	//Hayamos entre 0 y 1, qué tan profundo está nuestro punto.
-	const double t = (position.getY() - m_position.getY() - (m_depth / 2)) / m_depth;
+	const double t = (position.getY() - m_position.getY() + (m_depth / 2)) / m_depth;
 
 	//Obtenemos en ese t cuál es el ancho y alto del plano.
 	//Además con esto podemos saber cual es el limite en anchura y altura.
 	const double
 		ancho_actual = m_widthGround + t * (m_widthAir - m_widthGround),
-		alto_actual = m_heightGround + t * (m_heightAir - m_widthGround),
+		alto_actual = m_heightGround + t * (m_heightAir - m_heightGround),
 		limite_x = ancho_actual / 2.0,
 		limite_z = alto_actual / 2.0;
 
@@ -39,7 +39,7 @@ Vector3D<float> Box::rdmPoint(std::function<float(float, float)> function, float
 
 	const double
 		ancho_actual = m_widthGround + t * (m_widthAir - m_widthGround),
-		alto_actual = m_heightGround + t * (m_heightAir - m_widthGround);
+		alto_actual = m_heightGround + t * (m_heightAir - m_heightGround);
 
 	const float
 		x = m_position.getX() + (ancho_actual / 2 * function(-1.f, 1.f)),

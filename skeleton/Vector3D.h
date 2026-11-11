@@ -52,13 +52,13 @@ public:
 	Vector3D& operator+=(const Vector3D& otro) {
 		x += otro.x;
 		y += otro.y;
-
+		z += otro.z;
 		return *this;
 	}
 	Vector3D& operator-=(const Vector3D& otro) {
 		x -= otro.x;
 		y -= otro.y;
-
+		z -= otro.z;
 		return *this;
 	}
 

@@ -38,7 +38,7 @@ void Geometry::rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, 
 	const Vector3D<float> vZ = { v.getX(), v.getY(), 0.f };
 	const float magZ = uZ.magnitude() * vZ.magnitude();
 	float angZ = magZ > 0.f ? std::acosf(uZ.dot(vZ) / magZ) : 0.f;
-	if ((uZ.getX() * vY.getY() - uZ.getY() * vZ.getX()) < 0.f) angZ = -angZ;
+	if ((uZ.getX() * vZ.getY() - uZ.getY() * vZ.getX()) < 0.f) angZ = -angZ;
 
 
 	//Una vez tenemos los angulos de las rotaciones en los diferentes ejes pasamos a realizar las rotaciones
