@@ -1,17 +1,15 @@
 #include "TornadoEmitter.h"
 
 void TornadoEmitter::applyForce(Particle* p) {
-	Vector3D<float> pPos = p->getPos();
-	Vector3D<float> center = m_geo->getPosition();
 
-	Vector3D<float> relativePos = (pPos - center).normalize();
-	float distance = std::sqrt(relativePos.getX() * relativePos.getX() + relativePos.getZ() * relativePos.getZ());
-
+	Vector3D<float> relativePos = (p->getPos() - m_geo->getPosition());
+	Vector3D<float> copyRe = { relativePos.getX(), 0.f, relativePos.getZ() };
+	float distance = copyRe.magnitude();
 
 	Vector3D<float> windVelocity = {
-		-m_force * relativePos.getZ(),
-		m_force * relativePos.getY(),
-		m_force * relativePos.getX()
+		m_force * relativePos.getX(),
+		m_force * 0.01f * relativePos.getY(),
+		0//m_force * relativePos.getX()
 	};
 
 	if (m_force_reduction > 0) {

@@ -79,6 +79,10 @@ public:
 		return this->x == v2.x && this->y == v2.y && this->z == v2.z;
 	}
 
+	bool operator != (const Vector3D& v2) {
+		return this->x != v2.x || this->y != v2.y || this->z != v2.z;
+	}
+
 	template<typename U>
 	operator Vector3D<U>() const {
 		return { U(x), U(y), U(z) };
