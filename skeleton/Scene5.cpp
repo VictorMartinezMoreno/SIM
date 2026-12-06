@@ -17,7 +17,6 @@ void Scene5::init() {
 
 	spring = new AnchoredSpringForceGenerator({ 0.f,0.f,0.f }, 0.01f, 50.f, p, m_fFactory, true);
 
-
 	wind1 = new WindEmitter(m_fFactory, new Box({ -100, 0, 0 }, { 1, 0, 0 }, 500.f, 500.f, 500.f, 500.f, 500.f), 500.f, 0.1f, 0.1f, 500.f, false);
 	wind2 = new WindEmitter(m_fFactory, new Box({ 0, 100, 0 }, { 0, -1, 0 }, 500.f, 500.f, 500.f, 500.f, 500.f), 500.f, 0.1f, 0.1f, 500.f, false);
 }

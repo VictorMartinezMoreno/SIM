@@ -22,6 +22,8 @@ public:
 	virtual bool inArea(Particle* p) { return m_geo->inArea(p->getPos()); }
 	//Redefinir para decidir como aplicar la fuerza en las particulas
 	virtual void applyForce(Particle* p) = 0;
+	//Para todos aquellos emisores que quieran tomar acciones en función del tiempo
+	virtual void update(double dt) {};
 
 	inline void activate(bool activate) noexcept { m_active = activate; }
 	inline bool isActive() const noexcept { return m_active; }

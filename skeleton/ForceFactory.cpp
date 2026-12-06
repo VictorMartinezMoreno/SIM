@@ -41,6 +41,7 @@ void ForceFactory::addForceEmitter(ForceEmitter* em) {
 void ForceFactory::update(double dt) {
 	for (auto& em : m_emitters) {
 		for (auto& p : m_particles) {
+			em->update(dt);
 			if (em->isActive() && em->inArea(p)) {
 				em->applyForce(p);
 			}

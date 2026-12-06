@@ -39,6 +39,7 @@
     <ClCompile Include="SpringForceGenerator.cpp" />
     <ClCompile Include="AnchoredSpringForceGenerator.cpp" />
     <ClCompile Include="Scene5.cpp" />
+    <ClCompile Include="ExplosionEmitter.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Render\Camera.h">
@@ -144,6 +145,7 @@
     <ClInclude Include="SpringForceGenerator.h" />
     <ClInclude Include="AnchoredSpringForceGenerator.h" />
     <ClInclude Include="Scene5.h" />
+    <ClInclude Include="ExplosionEmitter.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

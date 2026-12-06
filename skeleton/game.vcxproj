@@ -271,6 +271,7 @@
     <ClCompile Include="Ellipsoid.cpp" />
     <ClCompile Include="EllipsoidEmitter.cpp" />
     <ClCompile Include="Emitter.cpp" />
+    <ClCompile Include="ExplosionEmitter.cpp" />
     <ClCompile Include="ForceFactory.cpp" />
     <ClCompile Include="Geometry.cpp" />
     <ClCompile Include="GravityEmitter.cpp" />
@@ -309,6 +310,7 @@
     <ClInclude Include="EllipsoidEmitter.h" />
     <ClInclude Include="Emitter.h" />
     <ClInclude Include="EmptyScene.h" />
+    <ClInclude Include="ExplosionEmitter.h" />
     <ClInclude Include="ForceEmitter.h" />
     <ClInclude Include="ForceFactory.h" />
     <ClInclude Include="geometry.h" />

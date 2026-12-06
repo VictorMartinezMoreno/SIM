@@ -26,4 +26,5 @@ private:
 	ForceEmitter* wind;
 	ForceEmitter* grav;
 	ForceEmitter* torn;
+	ForceEmitter* expl;
 };

@@ -7,7 +7,7 @@ void TornadoEmitter::applyForce(Particle* p) {
 	float distance = copyRe.magnitude();
 
 
-	const float inwardPull = m_force * 0.15f;
+	const float inwardPull = m_force * 0.0005f;
 
 	Vector3D<float> windVelocity = {
 		m_force * (-relativePos.getZ() - inwardPull * relativePos.getX()),
