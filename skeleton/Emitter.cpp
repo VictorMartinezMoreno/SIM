@@ -5,7 +5,7 @@
 #include "ForceEmitter.h"
 
 Emitter::Emitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<float> direction, float m_minVel, float m_maxVel, ParticleType type, Vector4 color, float lifeTime, float pSize, float freq, float mean, float stdD, bool active)
-	: m_factory(factory), m_position(position), m_direction(direction), m_minVel(m_minVel), m_maxVel(m_maxVel), m_type(type), m_densityFunc(UNIFORM), m_active(active), m_mean(mean), m_stdDeviation(stdD), m_freq(freq), m_currT(1.f), m_color(color), m_pSize(pSize), m_lifeTime(lifeTime) {
+	: m_factory(factory), m_position(position), m_direction(direction), m_minVel(m_minVel), m_maxVel(m_maxVel), m_type(type), m_densityFunc(UNIFORM), m_active(active), m_mean(mean), m_stdDeviation(stdD), m_freq(freq), m_currT(0.f), m_color(color), m_pSize(pSize), m_lifeTime(lifeTime) {
 	std::random_device rd;
 	m_engine.seed(rd());
 }
@@ -13,7 +13,7 @@ Emitter::Emitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<fl
 bool Emitter::createParticle(double t) {
 	if (!m_active) return false;
 
-	while (m_currT > 0) {
+	while (m_currT >= m_freq) {
 		//Tenemos que crear una particula con una velocidad inicial hacia una dirección aleatoria dentro del rango.
 		const float vel = newFloat(m_minVel, m_maxVel);
 		const Vector3D<float> position = newPosition();
@@ -28,7 +28,7 @@ bool Emitter::createParticle(double t) {
 				proyectile->setPos({ position.getX(), position.getY(), position.getZ() });
 				proyectile->setSize(m_pSize);
 				proyectile->setVel(direction * vel);
-				proyectile->setLifeTime(newFloat(1 - LifeTimeGap, 1 + LifeTimeGap) * m_lifeTime);
+				proyectile->setLifeTime(newFloat(m_lifeTime - LifeTimeGap, m_lifeTime + LifeTimeGap));
 				proyectile->setActive(true);
 			}
 			else if (m_type == ASH) {
@@ -37,7 +37,7 @@ bool Emitter::createParticle(double t) {
 				ash->setPos({ position.getX(), position.getY(), position.getZ() });
 				ash->setSize(m_pSize);
 				ash->setVel(direction * vel);
-				ash->setLifeTime(newFloat(1 - LifeTimeGap, 1 + LifeTimeGap) * m_lifeTime);
+				ash->setLifeTime(newFloat(m_lifeTime - LifeTimeGap, m_lifeTime + LifeTimeGap));
 				ash->setActive(true);
 			}
 			else if (m_type == SPARK) {
@@ -46,16 +46,16 @@ bool Emitter::createParticle(double t) {
 				spark->setPos({ position.getX(), position.getY(), position.getZ() });
 				spark->setSize(m_pSize);
 				spark->setVel(direction * vel);
-				spark->setLifeTime(newFloat(1 - LifeTimeGap, 1 + LifeTimeGap) * m_lifeTime);
+				spark->setLifeTime(newFloat(m_lifeTime - LifeTimeGap, m_lifeTime + LifeTimeGap));
 				spark->reset();
 				spark->setActive(true);
 			}
 		}
 
-		m_currT -= 1.f / m_freq;
+		m_currT = 0.0f;
 	}
 
-	m_currT += 1;
+	m_currT += t;
 
 	return true;
 }
@@ -68,7 +68,7 @@ float Emitter::uniformRandom(float open_min, float close_max) {
 }
 
 float Emitter::normalRandom(float open_min, float open_max, float mean, float stdDeviation) {
-	std::normal_distribution<float> m_normal; int valor;
+	std::normal_distribution<float> m_normal; float valor;
 
 	m_normal = std::normal_distribution<float>(mean, stdDeviation);
 	do {

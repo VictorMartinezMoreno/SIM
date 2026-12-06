@@ -4,11 +4,11 @@
 
 class Proyectile : public Particle {
 protected:
-	const float velSFactor = 25.0f;
+	const float velSFactor = 1.0f;
 
-	Vector3D<float> velR;
+	Vector3D<float> velR, aR;
 	float masaR;
-
+	
 public:
 	Proyectile(Vector3D<float> Pos, Vector3D<float> Vel, float masa, float lifeTime = 1000.f, float size = 1.0f, Vector4 color = {0.0f, 0.0f, 0.0f, 1.0f}, float d = 0.7f);
 	virtual ~Proyectile() = default;

@@ -13,9 +13,9 @@ void Scene4::init() {
 	std::vector<ParticleFactory*> v = { m_pFactory };
 	m_fFactory = new ForceFactory(v);
 
-	CircleEmitter* f0 = new	CircleEmitter(m_pFactory, { 10.f, 10.f, 0.f }, { 0.f, 1.f, 0.f }, 500.f, 10.f, 50.f, 100.f, 200.f, ParticleType::PROYECTILE, 200000, { 1.f,1.f,0.f,1.f }, 1.f, 0.1f);
-	wind = new WindEmitter(m_fFactory, new Box({ 0, -1, 0 }, { 0, 1, 0 }, 100.f, 10.f, 100.f, 10.f, 50.f), 500.f, 0.1f, 50.f, false);
-	grav = new GravityEmitter(m_fFactory, new Ellipsoid({ 0, 0, 0 }, { 0,1,0 }, 100.f, 500.f, 100.f), 10.f, -1, false);
+	CircleEmitter* f0 = new	CircleEmitter(m_pFactory, { 10.f, 10.f, 0.f }, { 0.f, 1.f, 0.f }, 500.f, 10.f, 50.f, 100.f, 200.f, ParticleType::PROYECTILE, 10000, { 1.f,1.f,0.f,1.f }, 1.f, 0.01f);
+	wind = new WindEmitter(m_fFactory, new Box({ 0, -1, 0 }, { 0, 1, 0 }, 100.f, 10.f, 100.f, 10.f, 50.f),150.f, 0.1f, 0.1f, 50.f, false);
+	grav = new GravityEmitter(m_fFactory, new Ellipsoid({ 0, 0, 0 }, { 0,1,0 }, 100.f, 500.f, 100.f), 100.f, -1, false);
 	torn = new TornadoEmitter(m_fFactory, new Box({ 0, -1 , 0 }, { 0, 1, 0 }, 100, 100, 20, 20, 500), 100.f, 0.1f, -1, false);
 
 	m_emitters.push_back(f0);

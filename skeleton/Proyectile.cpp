@@ -2,7 +2,7 @@
 #include <iostream>
 
 Proyectile::Proyectile(Vector3D<float> Pos, Vector3D<float> VelR, float masaR, float lifeTime, float size, Vector4 color, float d)
-	: Particle(Pos, VelR, lifeTime, 0.001f, {0.f,-10.f,0.f}, size, color, d), masaR(masaR), velR(VelR) {
+	: Particle(Pos, VelR, lifeTime, 0.001f, {0.f,-10.f,0.f}, size, color, d), masaR(masaR), velR(VelR), aR ({0.f,-10.f,0.f}) {
 	vel = velR / velSFactor;
 
 	changeMassToSimulate();
@@ -18,32 +18,23 @@ void Proyectile::setVel(Vector3D<float> ve) {
 	velR = ve;
 	this->vel = velR / velSFactor;
 
-	const float rx = (velR.getX() != 0.f) ? (vel.getX() / velR.getX()) : 0.f;
-	const float ry = (velR.getY() != 0.f) ? (vel.getY() / velR.getY()) : 0.f;
-	const float rz = (velR.getZ() != 0.f) ? (vel.getZ() / velR.getZ()) : 0.f;
-
-	Vector3D<float> ace = { a.getX() * rx * rx, a.getY() * ry * ry, a.getZ() * rz * rz };
-
 	changeMassToSimulate();
-	setAcceleration(ace);
+	changeAccelerationToSimulate();
 }
 
 void Proyectile::setAcceleration(Vector3D<float> acceleration) {
-	a = acceleration;
+	aR = acceleration;
 	changeAccelerationToSimulate();
 }
 
 void Proyectile::changeMassToSimulate() {
-	float velRM = velR.magnitude();
-	float velSM = vel.magnitude();
-
-	masaS = velSM!=0?masaR * (velRM/velSM) * (velRM/velSM):0;
+	masaS = masaR * velSFactor * velSFactor;
 }
 
 void Proyectile::changeAccelerationToSimulate() {
-	const float rx = (velR.getX() != 0.f) ? (vel.getX() / velR.getX()) : 0.f;
-	const float ry = (velR.getY() != 0.f) ? (vel.getY() / velR.getY()) : 0.f;
-	const float rz = (velR.getZ() != 0.f) ? (vel.getZ() / velR.getZ()) : 0.f;
+	float
+		scale = velSFactor != 0 ? 1.f / velSFactor : 0.f,
+		scaleSq = scale * scale;
 
-	a = { a.getX() * rx * rx, a.getY() * ry * ry, a.getZ() * rz * rz };
+	a = aR * scaleSq;
 }

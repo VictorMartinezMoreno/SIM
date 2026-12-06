@@ -69,7 +69,7 @@ void ParticleFactory::update(double dt) {
 		for (auto& p : v.second) {
 			if (p->getLifeTime() > 0) {
 				p->integrateEulerSemi(dt);
-				p->decreaseLifeTime(dt*1000);
+				if (!p->getInmortal()) p->decreaseLifeTime(dt*1000);
 				
 				if (p->getLifeTime() <= 0) {
 					p->setActive(false);
@@ -77,6 +77,10 @@ void ParticleFactory::update(double dt) {
 			}
 		}
 	}
+}
+
+void ParticleFactory::addParticles(ParticleType type, std::vector<Particle*> p) {
+	for (auto& e : p) m_particles.at(type).push_back(e);
 }
 
 std::vector<Particle*> ParticleFactory::getParticles() {

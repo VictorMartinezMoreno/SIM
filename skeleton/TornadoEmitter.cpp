@@ -11,7 +11,7 @@ void TornadoEmitter::applyForce(Particle* p) {
 
 	Vector3D<float> windVelocity = {
 		m_force * (-relativePos.getZ() - inwardPull * relativePos.getX()),
-		m_force * 1.f,
+		m_force,
 		m_force * (relativePos.getX() - inwardPull * relativePos.getZ())
 	};
 

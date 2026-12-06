@@ -64,16 +64,16 @@ void Geometry::rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, 
 	position.setZ(z1);
 
 	// Rotación en Y
-	const float x2 = position.getX() * cy + position.getZ() * sy;
+	const float x1 = position.getX() * cy + position.getZ() * sy;
 	const float z2 = -position.getX() * sy + position.getZ() * cy;
-	position.setX(x2);
+	position.setX(x1);
 	position.setZ(z2);
 
 	// Rotación en Z
-	const float x3 = position.getX() * cz - position.getY() * sz;
-	const float y3 = position.getX() * sz + position.getY() * cz;
-	position.setX(x3);
-	position.setY(y3);
+	const float x2 = position.getX() * cz - position.getY() * sz;
+	const float y2 = position.getX() * sz + position.getY() * cz;
+	position.setX(x2);
+	position.setY(y2);
 
 	//DEVOLVER A COORDENADAS GLOBALES
 	position.setX(position.getX() + center.getX());

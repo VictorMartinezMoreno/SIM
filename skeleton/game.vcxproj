@@ -261,6 +261,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AnchoredSpringForceGenerator.cpp" />
     <ClCompile Include="Ash.cpp" />
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="BoxEmitter.cpp" />
@@ -286,14 +287,17 @@
     <ClCompile Include="Scene2.cpp" />
     <ClCompile Include="Scene3.cpp" />
     <ClCompile Include="Scene4.cpp" />
+    <ClCompile Include="Scene5.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="Spark.cpp" />
     <ClCompile Include="SphereEmitter.cpp" />
+    <ClCompile Include="SpringForceGenerator.cpp" />
     <ClCompile Include="SquareEmitter.cpp" />
     <ClCompile Include="TornadoEmitter.cpp" />
     <ClCompile Include="WindEmitter.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AnchoredSpringForceGenerator.h" />
     <ClInclude Include="Ash.h" />
     <ClInclude Include="Box.h" />
     <ClInclude Include="BoxEmitter.h" />
@@ -321,9 +325,11 @@
     <ClInclude Include="Scene2.h" />
     <ClInclude Include="Scene3.h" />
     <ClInclude Include="Scene4.h" />
+    <ClInclude Include="Scene5.h" />
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="Spark.h" />
     <ClInclude Include="SphereEmitter.h" />
+    <ClInclude Include="SpringForceGenerator.h" />
     <ClInclude Include="SquareEmitter.h" />
     <ClInclude Include="TornadoEmitter.h" />
     <ClInclude Include="Vector3D.h" />

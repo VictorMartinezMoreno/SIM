@@ -18,6 +18,10 @@ public:
 	inline float getLifeTime() const noexcept { return currLifeTime; }
 	inline const Vector3D<float>& getPos() const noexcept { return pos.p; }
 	inline const Vector3D<float>& getVel() const noexcept { return vel; }
+	inline float getMass() const noexcept { return masaS; }
+	inline bool getStatic() const noexcept { return m_static; }
+	inline bool getInmortal() const noexcept { return m_inmortal; }
+
 
 	inline void setColor(Vector4 color) noexcept { this->color = color; }
 	inline virtual void setLifeTime(float t) noexcept { maxLifeTime = t; currLifeTime = t; }
@@ -28,7 +32,8 @@ public:
 	}
 	virtual inline void setVel(Vector3D<float> vel) { this->vel = vel; }
 	inline void setActive(bool visible);
-
+	inline void setStatic(bool s) noexcept { m_static = s; }
+	inline void setInmortal(bool i) noexcept { m_inmortal = i; }
 	void addForce(const Vector3D<float>& force);
 protected:
 	Vector3D<float> vel, a, ac;
@@ -36,7 +41,7 @@ protected:
 	physx::PxTransform pos, antPos;
 
 	float d = 0.7f, size, maxSize, masaS;
-	bool firstMove = true;
+	bool firstMove, m_static, m_inmortal;
 	float currLifeTime, maxLifeTime; //Miliseconds
 
 	RenderItem* renderItem;
