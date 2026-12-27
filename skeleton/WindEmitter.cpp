@@ -1,12 +1,14 @@
 #include "WindEmitter.h"
-
+#include <iostream>
 
 void WindEmitter::applyForce(Particle* p) {
-    Vector3D<float> dir = m_geo->getDirection().normalize();
-    Vector3D<float> toParticle = p->getPos() - m_geo->getPosition();
+
+    const Vector3D<float>
+        dir = m_geo->getDirection().normalize(),
+        toParticle = p->getPos() - m_geo->getPosition();
 
     //Producto escalara de la distancia del emisor a la partícula sobre la dirección a la que apunta el emisor.
-    float distance = toParticle.dot(dir);
+    const float distance = toParticle.magnitude();
 
     Vector3D<float> windVelocity;
 
@@ -21,8 +23,13 @@ void WindEmitter::applyForce(Particle* p) {
         }
     }
 
-    Vector3D<float> relativeVelocity = windVelocity - p->getVel();
-    Vector3D<float> forceF = (relativeVelocity * m_k1) + (relativeVelocity * m_k2 * relativeVelocity.magnitude());
+    const Vector3D<float>
+        //Proyectamos la velocidad de la particula en la dirección del viento y una vez obtenemos el valor mutiplicamos por la dirección,
+        //así hacemos que el viento solo tome en cuenta la velocidad de la particula en la dirección en la que se aplica la fuerza.
+        relativeVelocity = windVelocity - (dir * p->getVel().dot(dir)),
 
-    p->addForce(forceF);
+        f1 = relativeVelocity * m_k1,
+        f2 = relativeVelocity * (m_k2 * relativeVelocity.magnitude());
+
+    p->addForce(f1+f2);
 }

@@ -3,9 +3,10 @@
 #include "Ash.h"
 #include "Spark.h"
 #include "ForceEmitter.h"
+#include <algorithm>
 
-Emitter::Emitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<float> direction, float m_minVel, float m_maxVel, ParticleType type, Vector4 color, float lifeTime, float pSize, float freq, float mean, float stdD, bool active)
-	: m_factory(factory), m_position(position), m_direction(direction), m_minVel(m_minVel), m_maxVel(m_maxVel), m_type(type), m_densityFunc(UNIFORM), m_active(active), m_mean(mean), m_stdDeviation(stdD), m_freq(freq), m_currT(0.f), m_color(color), m_pSize(pSize), m_lifeTime(lifeTime) {
+Emitter::Emitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<float> direction, float m_minVel, float m_maxVel, ParticleType type, Vector4 color, float lifeTime, float pSize, float freq, float mean, float stdD, float pMass, bool active)
+	: m_factory(factory), m_position(position), m_direction(direction), m_minVel(m_minVel), m_maxVel(m_maxVel), m_type(type), m_densityFunc(UNIFORM), m_active(active), m_mean(mean), m_stdDeviation(stdD), m_freq(freq), m_currT(0.f), m_color(color), m_pSize(pSize), m_lifeTime(lifeTime), m_pMass(pMass) {
 	std::random_device rd;
 	m_engine.seed(rd());
 }
@@ -29,6 +30,7 @@ bool Emitter::createParticle(double t) {
 				proyectile->setSize(m_pSize);
 				proyectile->setVel(direction * vel);
 				proyectile->setLifeTime(newFloat(m_lifeTime - LifeTimeGap, m_lifeTime + LifeTimeGap));
+				proyectile->setMass(m_pMass);
 				proyectile->setActive(true);
 			}
 			else if (m_type == ASH) {
@@ -38,6 +40,7 @@ bool Emitter::createParticle(double t) {
 				ash->setSize(m_pSize);
 				ash->setVel(direction * vel);
 				ash->setLifeTime(newFloat(m_lifeTime - LifeTimeGap, m_lifeTime + LifeTimeGap));
+				ash->setMass(m_pMass);
 				ash->setActive(true);
 			}
 			else if (m_type == SPARK) {
@@ -47,6 +50,7 @@ bool Emitter::createParticle(double t) {
 				spark->setSize(m_pSize);
 				spark->setVel(direction * vel);
 				spark->setLifeTime(newFloat(m_lifeTime - LifeTimeGap, m_lifeTime + LifeTimeGap));
+				spark->setMass(m_pMass);
 				spark->reset();
 				spark->setActive(true);
 			}
@@ -105,19 +109,22 @@ void Emitter::rotatePoint(
 	const Vector3D<float> uX = { 0.f, u.getY(), u.getZ() };
 	const Vector3D<float> vX = { 0.f, v.getY(), v.getZ() };
 	const float magX = uX.magnitude() * vX.magnitude();
-	float angX = magX > 0.f ? std::acosf(uX.dot(vX) / magX) : 0.f;
+	float dotX = magX == 0 ? 0.f : (std::max)(-1.f, (std::min)(1.f, uX.dot(vX) / magX));
+	float angX = std::acosf(dotX);
 	if ((uX.getY() * vX.getZ() - uX.getZ() * vX.getY()) < 0.f) angX = -angX;
 
 	const Vector3D<float> uY = { u.getX(), 0.f, u.getZ() };
 	const Vector3D<float> vY = { v.getX(), 0.f, v.getZ() };
 	const float magY = uY.magnitude() * vY.magnitude();
-	float angY = magY > 0.f ? std::acosf(uY.dot(vY) / magY) : 0.f;
+	float dotY = magY == 0 ? 0.f : (std::max)(-1.f, (std::min)(1.f, uY.dot(vY) / magY));
+	float angY = std::acosf(dotY);
 	if ((uY.getZ() * vY.getX() - uY.getX() * vY.getZ()) < 0.f) angY = -angY;
 
 	const Vector3D<float> uZ = { u.getX(), u.getY(), 0.f };
 	const Vector3D<float> vZ = { v.getX(), v.getY(), 0.f };
 	const float magZ = uZ.magnitude() * vZ.magnitude();
-	float angZ = magZ > 0.f ? std::acosf(uZ.dot(vZ) / magZ) : 0.f;
+	float dotZ = magZ == 0 ? 0.f : (std::max)(-1.f, (std::min)(1.f, uZ.dot(vZ) / magZ));
+	float angZ = std::acosf(dotZ);
 	if ((uZ.getX() * vZ.getY() - uZ.getY() * vZ.getX()) < 0.f) angZ = -angZ;
 
 

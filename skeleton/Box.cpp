@@ -16,7 +16,7 @@ bool Box::inArea(const Vector3D<float>& pos) const {
 
 	//Si está dentro de este campo, hay que ver en función de su Y si se encuentra en un X,Z que cubra el area de la figura.
 	//Hayamos entre 0 y 1, qué tan profundo está nuestro punto.
-	const double t = (position.getY() - m_position.getY() + (m_depth / 2)) / m_depth;
+	const double t = m_depth == 0? 0.f : (position.getY() - m_position.getY() + (m_depth / 2)) / m_depth;
 
 	//Obtenemos en ese t cuál es el ancho y alto del plano.
 	//Además con esto podemos saber cual es el limite en anchura y altura.

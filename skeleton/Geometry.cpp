@@ -13,7 +13,10 @@ Geometry::Geometry(Vector3D<float> pos, Vector3D<float> dir) noexcept
 /// <param name="u"></param>
 /// <param name="v"></param>
 /// <param name="center"></param>
-void Geometry::rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, const Vector3D<float>& v, const Vector3D<float>& center) {
+void Geometry::rotatePoint(
+	Vector3D<float>& position,
+	const Vector3D<float>& u, const Vector3D<float>& v,
+	const Vector3D<float>& center) {
 
 	// La metodología para calcular los ángulos es:
 	// - Proyectamos ambos vectores sobre el plano perpendicular al eje de rotación.
@@ -22,24 +25,23 @@ void Geometry::rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, 
 	// - Obtenemos el ángulo en radianes mediante el arcocoseno (acos), comprobando que la división no sea entre 0.
 	// - Determinamos el signo del ángulo mediante el producto cruzado, ya que el arcocoseno siempre devuelve valores positivos.
 
-	const Vector3D<float> uX = { 0.f, u.getY(), u.getZ() };
-	const Vector3D<float> vX = { 0.f, v.getY(), v.getZ() };
-	const float magX = uX.magnitude() * vX.magnitude();
-	float angX = magX > 0.f ? std::acosf(uX.dot(vX) / magX) : 0.f;
+	const Vector3D<float>
+		uX = { 0.f, u.getY(), u.getZ() },		uY = { u.getX(), 0.f, u.getZ() },		uZ = { u.getX(), u.getY(), 0.f },
+		vX = { 0.f, v.getY(), v.getZ() },		vY = { v.getX(), 0.f, v.getZ() },		vZ = { v.getX(), v.getY(), 0.f };
+
+	const float
+		magX = uX.magnitude() * vX.magnitude(),
+		magY = uY.magnitude() * vY.magnitude(),
+		magZ = uZ.magnitude() * vZ.magnitude();
+
+	float angX = magX > 0.f ? std::acosf((std::max)(-1.f, (std::min)(1.f, uX.dot(vX) / magX))) : 0.f;
+	float angY = magY > 0.f ? std::acosf((std::max)(-1.f, (std::min)(1.f, uY.dot(vY) / magY))) : 0.f;
+	float angZ = magZ > 0.f ? std::acosf((std::max)(-1.f, (std::min)(1.f, uZ.dot(vZ) / magZ))) : 0.f;
+
 	if ((uX.getY() * vX.getZ() - uX.getZ() * vX.getY()) < 0.f) angX = -angX;
-
-	const Vector3D<float> uY = { u.getX(), 0.f, u.getZ() };
-	const Vector3D<float> vY = { v.getX(), 0.f, v.getZ() };
-	const float magY = uY.magnitude() * vY.magnitude();
-	float angY = magY > 0.f ? std::acosf(uY.dot(vY) / magY) : 0.f;
 	if ((uY.getZ() * vY.getX() - uY.getX() * vY.getZ()) < 0.f) angY = -angY;
-
-	const Vector3D<float> uZ = { u.getX(), u.getY(), 0.f };
-	const Vector3D<float> vZ = { v.getX(), v.getY(), 0.f };
-	const float magZ = uZ.magnitude() * vZ.magnitude();
-	float angZ = magZ > 0.f ? std::acosf(uZ.dot(vZ) / magZ) : 0.f;
 	if ((uZ.getX() * vZ.getY() - uZ.getY() * vZ.getX()) < 0.f) angZ = -angZ;
-
+	
 
 	//Una vez tenemos los angulos de las rotaciones en los diferentes ejes pasamos a realizar las rotaciones
 	//Para ello usamos la formula:
@@ -64,16 +66,16 @@ void Geometry::rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, 
 	position.setZ(z1);
 
 	// Rotación en Y
-	const float x1 = position.getX() * cy + position.getZ() * sy;
+	const float x2 = position.getX() * cy + position.getZ() * sy;
 	const float z2 = -position.getX() * sy + position.getZ() * cy;
-	position.setX(x1);
+	position.setX(x2);
 	position.setZ(z2);
 
 	// Rotación en Z
-	const float x2 = position.getX() * cz - position.getY() * sz;
-	const float y2 = position.getX() * sz + position.getY() * cz;
-	position.setX(x2);
-	position.setY(y2);
+	const float x3 = position.getX() * cz - position.getY() * sz;
+	const float y3 = position.getX() * sz + position.getY() * cz;
+	position.setX(x3);
+	position.setY(y3);
 
 	//DEVOLVER A COORDENADAS GLOBALES
 	position.setX(position.getX() + center.getX());

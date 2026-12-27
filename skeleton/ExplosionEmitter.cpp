@@ -6,10 +6,10 @@ void ExplosionEmitter::applyForce(Particle* p) {
 
     // Evitamos dividir por cero si la partícula está exactamente en el epicentro
     float forceF = 0.f;
-    if (r != 0) {
+    if (r != 0.f && m_t != 0.f) {
         const float
             rSq = r * r,
-            timeDecay = std::exp(-m_currT / m_t);
+            timeDecay = std::exp(-m_currT / m_t / 4.f);
             forceF = (m_K / rSq) * timeDecay;
     }
 
@@ -20,9 +20,9 @@ void ExplosionEmitter::applyForce(Particle* p) {
 void ExplosionEmitter::update(double dt) {
     if (!m_active) return;
 
-    if (m_currT >= m_t * 4.f) {
+    if (m_currT >= m_t) {
         activate(false);
         m_currT = 0.f;
     }
-    else m_currT += dt;
+    else m_currT += dt * 1000.f;
 }

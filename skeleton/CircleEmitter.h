@@ -17,6 +17,7 @@ public:
 		float airRadius,
 		float m_minVel, float m_maxVel,
 		ParticleType type,
+		float pMass,
 		float lifeTime = 1000.f,
 		Vector4 color = {0.f, 0.f, 0.f, 1.f},
 		float pSize = 1.f,

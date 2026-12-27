@@ -22,7 +22,7 @@ public:
 	inline void setZ(float v) { z = v; }
 
 	float magnitude() const { return std::sqrt((x * x) + (y * y) + (z * z)); }
-	Vector3D normalize() const {return *this/std::sqrt((x * x) + (y * y) + (z * z));}
+	Vector3D normalize() const { return x == 0 && y == 0 && z == 0 ? Vector3D(0, 0, 0) : *this / std::sqrt((x * x) + (y * y) + (z * z)); }
 
 	float dot(const Vector3D& v) const {return x * v.x + y * v.y + z * v.z;}
 	Vector3D cross(const Vector3D& v) const {return { y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x };}
@@ -33,7 +33,7 @@ public:
 	Vector3D operator-(const Vector3D& otro) const {
 		return { x - otro.x, y - otro.y, z - otro.z };
 	}
-	Vector3D& operator-() const {
+	Vector3D operator-() const {
 		return { -x, -y, -z};
 	}
 	Vector3D operator*(const Vector3D& otro) const {

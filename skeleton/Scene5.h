@@ -8,6 +8,7 @@ class ParticleFactory;
 class ForceFactory;
 class ForceEmitter;
 class AnchoredSpringForceGenerator;
+class SpringForceGenerator;
 
 class Scene5 : public Scene {
 public:
@@ -23,5 +24,8 @@ private:
 	ForceFactory* m_fFactory;
 	ForceEmitter* wind1;
 	ForceEmitter* wind2;
+	ForceEmitter* gravity1;
+
 	AnchoredSpringForceGenerator* spring;
+	SpringForceGenerator* spring2;
 };

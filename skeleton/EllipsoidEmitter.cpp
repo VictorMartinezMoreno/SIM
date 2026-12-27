@@ -3,8 +3,8 @@
 #include "EllipsoidEmitter.h"
 #include <cmath>
 
-EllipsoidEmitter::EllipsoidEmitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<float> direction, float widthRadius, float heightRadius, float depthRadius, float m_minVel, float m_maxVel, ParticleType type, float lifeTime, Vector4 color, float pSize, float freq, float mean, float stdD, bool active)
-	: Emitter(factory, position,direction, m_minVel, m_maxVel, type, color, lifeTime, pSize, freq, mean, stdD, active), widthRadius(widthRadius), heightRadius(heightRadius), depthRadius(depthRadius) {
+EllipsoidEmitter::EllipsoidEmitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<float> direction, float widthRadius, float heightRadius, float depthRadius, float m_minVel, float m_maxVel, ParticleType type, float pMass, float lifeTime, Vector4 color, float pSize, float freq, float mean, float stdD, bool active)
+	: Emitter(factory, position,direction, m_minVel, m_maxVel, type, color, lifeTime, pSize, freq, mean, stdD, pMass, active), widthRadius(widthRadius), heightRadius(heightRadius), depthRadius(depthRadius) {
 }
 
 //Para hallar puntos aleatorios en un circulo,

@@ -7,12 +7,10 @@ public:
 	ExplosionEmitter(
 		ForceFactory* factory,
 		Geometry* geo,
-		float force,
 		float k,
 		float t,
-		float forceReduction = -1.f,
 		bool active = true)
-		: ForceEmitter(factory, geo, force, forceReduction, active), m_K(k), m_t(t), m_currT(0.f) {
+		: ForceEmitter(factory, geo, 0.f, -1.f, active), m_K(k), m_t(t), m_currT(0.f) {
 	};
 
 	virtual void applyForce(Particle* p) override;

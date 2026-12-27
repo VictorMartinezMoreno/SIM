@@ -5,8 +5,8 @@
 #include "ParticleFactory.h"
 #include <cmath>
 
-SphereEmitter::SphereEmitter(ParticleFactory* factory, Vector3D<float> position, float radius, float m_minVel, float m_maxVel, ParticleType type, float lifeTime, Vector4 color, float pSize, float freq, float mean, float stdD, bool active)
-	: Emitter(factory, position, { 0, 1, 0 }, m_minVel, m_maxVel, type, color, lifeTime, pSize, freq, mean, stdD, active), radius(radius) {
+SphereEmitter::SphereEmitter(ParticleFactory* factory, Vector3D<float> position, float radius, float m_minVel, float m_maxVel, ParticleType type, float pMass, float lifeTime, Vector4 color, float pSize, float freq, float mean, float stdD, bool active)
+	: Emitter(factory, position, { 0, 1, 0 }, m_minVel, m_maxVel, type, color, lifeTime, pSize, freq, mean, stdD, pMass, active), radius(radius) {
 }
 
 //Para hallar puntos aleatorios en un circulo,

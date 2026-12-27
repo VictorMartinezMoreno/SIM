@@ -23,9 +23,10 @@ protected:
 	ParticleFactory* m_factory;
 	Vector3D<float> m_position, m_direction;
 	Vector4 m_color;
-	float m_mean, m_stdDeviation, m_minVel, m_maxVel, m_freq, m_currT, m_pSize, m_lifeTime;
+	float m_mean, m_stdDeviation, m_minVel, m_maxVel, m_freq, m_currT, m_pSize, m_lifeTime, m_pMass;
 	bool m_active;
 	std::mt19937 m_engine;
+
 public:
 	virtual bool createParticle(double t);
 
@@ -79,6 +80,7 @@ protected:
 		float pSize,
 		float freq,
 		float mean, float stdD,
+		float pMass,
 		bool active
 	);
 };

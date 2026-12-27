@@ -80,7 +80,7 @@ void ParticleFactory::update(double dt) {
 }
 
 void ParticleFactory::addParticles(ParticleType type, std::vector<Particle*> p) {
-	for (auto& e : p) m_particles.at(type).push_back(e);
+	for (auto e : p) m_particles.at(type).push_back(e);
 }
 
 std::vector<Particle*> ParticleFactory::getParticles() {

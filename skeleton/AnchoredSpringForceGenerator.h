@@ -27,5 +27,6 @@ public:
 	virtual void registryParticle(Particle* p);
 	virtual void unregistryParticle(Particle* p);
 
+	virtual bool inArea(Particle* p) override;
 	virtual void applyForce(Particle* p) override;
 };

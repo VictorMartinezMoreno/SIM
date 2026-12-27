@@ -3,8 +3,8 @@
 #include "CircleEmitter.h"
 #include <cmath>
 
-CircleEmitter::CircleEmitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<float> direction, float depth, float groundRadius, float airRadius, float m_minVel, float m_maxVel, ParticleType type, float lifeTime, Vector4 color, float pSize, float freq, float mean, float stdD, bool active)
-	: Emitter(factory, position, direction, m_minVel, m_maxVel, type, color, lifeTime, pSize, freq, mean, stdD, active), depth(depth), groundRadius(groundRadius), airRadius(airRadius) {
+CircleEmitter::CircleEmitter(ParticleFactory* factory, Vector3D<float> position, Vector3D<float> direction, float depth, float groundRadius, float airRadius, float m_minVel, float m_maxVel, ParticleType type, float pMass, float lifeTime, Vector4 color, float pSize, float freq, float mean, float stdD, bool active)
+	: Emitter(factory, position, direction, m_minVel, m_maxVel, type, color, lifeTime, pSize, freq, mean, stdD, pMass, active), depth(depth), groundRadius(groundRadius), airRadius(airRadius) {
 }
 
 //Para hallar puntos aleatorios en un circulo,
