@@ -1,11 +1,13 @@
 #pragma once
 
 #include <string>
-#include "PxPhysicsAPI.h"
+#include <PxPhysicsAPI.h>
 
 // Clase base para las distintas escenas de la aplicación.
 // Provee la interfaz mínima que debe implementar cualquier escena:
 // inicialización, limpieza, actualización por frame y manejo de teclado.
+class PxPhysics;
+class PxScene;
 class Scene {
 public:
     // Construye la escena con un nombre identificador.
@@ -13,7 +15,7 @@ public:
     virtual ~Scene() = default;
 
     // Inicializa recursos de la escena (físicos, gráficos, datos, ...).
-    virtual void init() = 0;
+    virtual void init(physx::PxPhysics* physics, physx::PxScene* scene) = 0;
 
     // Libera los recursos asignados en init().
     virtual void cleanup() = 0;

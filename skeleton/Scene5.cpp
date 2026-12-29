@@ -9,7 +9,7 @@
 #include "Ellipsoid.h"
 #include "Liquid.h"
 
-void Scene5::init() {
+void Scene5::init(physx::PxPhysics* physics, physx::PxScene* scene) {
 	//Partícula muelle estático
 	Proyectile* p = new Proyectile({ 2.f, 3.f, 1.f }, { 0.f, 0.f, 0.f }, 1.f, 1.f, 2.f); p->setInmortal(true);
 
@@ -45,8 +45,9 @@ void Scene5::update(double dt) {
 void Scene5::keyPress(unsigned char key, const physx::PxTransform& camera) {
 	if (key == 'r' || key == 'R') {
 		cleanup();
-		init();
+		init(nullptr, nullptr);
 	}
+
 	else if (key == 'z' || key == 'Z') { wind1->activate(!wind1->isActive()); }
 	else if (key == 'x' || key == 'X') { wind2->activate(!wind2->isActive()); }
 	else if (key == 'c' || key == 'C') { gravity1->activate(!gravity1->isActive()); }

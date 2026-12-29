@@ -8,7 +8,7 @@
 #include "SphereEmitter.h"
 #include "SquareEmitter.h"
 
-void Scene3::init() {
+void Scene3::init(physx::PxPhysics* physics, physx::PxScene* scene) {
 	glClearColor(0.f, 0.f, 0.f, 1.0f);
 
 	m_factory = new ParticleFactory(3000);

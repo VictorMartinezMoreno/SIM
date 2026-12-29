@@ -4,7 +4,7 @@
 
 #include <iostream>
 
-void Scene2::init() {
+void Scene2::init(physx::PxPhysics* physics, physx::PxScene* scene) {
 	
 }
 
@@ -17,7 +17,7 @@ void Scene2::update(double dt) {
 void Scene2::keyPress(unsigned char key, const physx::PxTransform& camera) {
 	if (key == 'r' || key == 'R') {
 		cleanup();
-		init();
+		init(nullptr, nullptr);
 	}
 	else if (key == '+') {
 		for (auto& m_particle : m_proyectiles) {

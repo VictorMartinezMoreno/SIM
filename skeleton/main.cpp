@@ -22,9 +22,7 @@
 /**/
 /**/	#include "Practica5/EscenaSolidosRigidos.h"
 /**/	#include "Practica5/EjerciciosCuaterniones.h"
-/**/
-/**/	EscenaSolidosRigidos gEscenaP5;
-/**/	EjerciciosCuaterniones gEjerciciosP5;
+/**/	#include "Practica5/EscenaJoints.h"
 /**/
 //////////////////////////////////////////////////////////
 
@@ -38,6 +36,7 @@
 #include "Scene3.h"
 #include "Scene4.h"
 #include "Scene5.h"
+#include "Scene9.h"
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -54,7 +53,7 @@ PxDefaultAllocator		gAllocator;
 PxDefaultErrorCallback	gErrorCallback;
 
 PxFoundation* gFoundation = NULL;
-PxPhysics* gPhysics = NULL;
+physx::PxPhysics* gPhysics = NULL;
 
 
 PxMaterial* gMaterial = NULL;
@@ -62,7 +61,7 @@ PxMaterial* gMaterial = NULL;
 PxPvd* gPvd = NULL;
 
 PxDefaultCpuDispatcher* gDispatcher = NULL;
-PxScene* gScene = NULL;
+physx::PxScene* gScene = NULL;
 ContactReportCallback gContactReportCallback;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
@@ -113,13 +112,6 @@ void initPhysics(bool interactive)
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
 
-	//////////////////////		P5		//////////////////////
-	/**/
-	/**/	gEscenaP5.init(gPhysics, gScene);
-	/**/	gEjerciciosP5.init(gPhysics, gScene);
-	/**/
-	//////////////////////////////////////////////////////////
-
 	// Registrar las prácticas/escenas del curso
 	SceneManager::instance().registerScene<EmptyScene>("Escena0");
 	SceneManager::instance().registerScene<Scene1>("Escena1");
@@ -127,10 +119,13 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<Scene3>("Escena3");
 	SceneManager::instance().registerScene<Scene4>("Escena4");
 	SceneManager::instance().registerScene<Scene5>("Escena5");
-	//LAS ESCENAS 6, 7 y 8 corresponden a la práctica 5.
-	
+	SceneManager::instance().registerScene<EscenaSolidosRigidos>("Escena6");
+	SceneManager::instance().registerScene<EjerciciosCuaterniones>("Escena7");
+	SceneManager::instance().registerScene<EscenaJoints>("Escena8");
+	SceneManager::instance().registerScene<Scene9>("Escena9");
+
 	// Cargar la escena inicial
-	SceneManager::instance().changeScene("Escena5");
+	SceneManager::instance().changeScene("Escena9");
 
 }
 
@@ -148,21 +143,14 @@ void stepPhysics(bool interactive, double t)
 
 	// Step the physics simulation in fixed timesteps
 	// This loop allows for multiple physics steps if the accumulated time exceeds the fixed timestep
-	while (gPhysicsTimeAccumulator >= gFixedTimestep)
-	{
-		//////////////////////		P5		//////////////////////
-		/**/
-		/**/	gEscenaP5.update(static_cast<PxReal>(gFixedTimestep));
-		/**/
-		//////////////////////////////////////////////////////////
-		
+	while (gPhysicsTimeAccumulator >= gFixedTimestep) {		
 		// simulate() arranca la simulación de forma asíncrona en el hilo de físicas
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 
 		// fetchResults(true) bloquea el hilo de renderizado hasta que la física termine.
 		// En prácticas avanzadas es vital para que el renderizado no lea datos corruptos.
 		gScene->fetchResults(true);
-		SceneManager::instance().update(gFixedTimestep);
+		SceneManager::instance().update(static_cast<PxReal>(gFixedTimestep), gPhysics, gScene);
 
 		gPhysicsTimeAccumulator -= gFixedTimestep;
 	}
@@ -174,14 +162,6 @@ void stepPhysics(bool interactive, double t)
 void cleanupPhysics(bool interactive)
 {
 	PX_UNUSED(interactive);
-
-	//////////////////////		P5		//////////////////////
-	/**/
-	/**/	gEscenaP5.cleanup();
-	/**/	gEjerciciosP5.cleanup();
-	/**/
-	//////////////////////////////////////////////////////////
-	
 
 	// Clean scene and dispatcher first to avoid memory leaks
 	if (gScene) {
@@ -227,14 +207,6 @@ void cleanupPhysics(bool interactive)
 void keyPress(unsigned char key, const PxTransform& camera)
 {
 	PX_UNUSED(camera);
-
-	//////////////////////		P5		//////////////////////
-	/**/
-	/**/	if ( !gEscenaP5.keyPress(key) &&
-	/**/		 !gEjerciciosP5.keyPress(key))
-	/**/
-	//////////////////////////////////////////////////////////
-
 	SceneManager::instance().keyPress(key, camera);
 }
 

@@ -1,27 +1,14 @@
 #include <ctype.h>
 #include "EscenaJoints.h"
 
-EscenaJoints::EscenaJoints()
-{
-	_activa = false;
-	_physics = nullptr;
-	_scene = nullptr;
-	_techo = nullptr;
-	_brazo = nullptr;
-	_bisagra = nullptr;
-}
-
-EscenaJoints::~EscenaJoints()
-{
-}
-
-void EscenaJoints::init(PxPhysics* physics, PxScene* scene)
+void EscenaJoints::init(physx::PxPhysics* physics, physx::PxScene* scene)
 {
 	_physics = physics;
 	_scene = scene;
+	crear();
 }
 
-void EscenaJoints::update(float t)
+void EscenaJoints::update(double t)
 {
 	// La bisagra y la gravedad ya las gestiona PhysX solo cada gScene->simulate(): no hace falta
 	// aplicar ninguna fuerza a mano aqui.
@@ -33,13 +20,7 @@ void EscenaJoints::cleanup()
 	destruir();
 }
 
-void EscenaJoints::keyPress(unsigned char key)
-{
-	if (toupper(key) != '8') return;
-
-	_activa = !_activa;
-	if (_activa) crear();
-	else destruir();
+void EscenaJoints::keyPress(unsigned char key, const physx::PxTransform& cameraTransform) {
 }
 
 void EscenaJoints::crear()

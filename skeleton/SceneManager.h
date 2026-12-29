@@ -31,7 +31,7 @@ public:
 
     // Actualiza la escena actual (y aplica cambios pendientes antes de ello).
     // dt es el tiempo en segundos desde la última actualización.
-    void update(double dt);
+    void update(double dt, physx::PxPhysics* physics, physx::PxScene* scene);
 
     // Reenvía eventos de teclado a la escena actual.
     void keyPress(unsigned char key, const physx::PxTransform& cameraTransform);
@@ -51,5 +51,5 @@ private:
     bool m_hasPendingChange{ false };
 
     // Aplica el cambio pendiente (limpia la escena actual y crea la nueva).
-    void applyPendingSceneChange();
+    void applyPendingSceneChange(physx::PxPhysics* physics, physx::PxScene* scene);
 };

@@ -3,30 +3,16 @@
 #include <iostream>
 #include "EjerciciosCuaterniones.h"
 
-EjerciciosCuaterniones::EjerciciosCuaterniones()
-{
-	_activa = false;
-	_physics = nullptr;
-	_scene = nullptr;
-}
-
-EjerciciosCuaterniones::~EjerciciosCuaterniones()
-{
-}
-
-void EjerciciosCuaterniones::init(PxPhysics* physics, PxScene* scene)
-{
+void EjerciciosCuaterniones::init(physx::PxPhysics* physics, physx::PxScene* scene) {
 	_physics = physics;
 	_scene = scene;
 }
 
-void EjerciciosCuaterniones::cleanup()
-{
+void EjerciciosCuaterniones::cleanup() {
 	limpiar();
 }
 
-void EjerciciosCuaterniones::limpiar()
-{
+void EjerciciosCuaterniones::limpiar() {
 	for (auto m : _marcadores) delete m;
 	_marcadores.clear();
 }
@@ -98,84 +84,73 @@ void EjerciciosCuaterniones::comprobarPosicion(int numero, int subindice, Vector
 	}
 }
 
-bool EjerciciosCuaterniones::keyPress(unsigned char key)
+void EjerciciosCuaterniones::keyPress(unsigned char key, const physx::PxTransform& cameraTransform)
 {
 	const PxQuat ROT_30_X(PxPi / 6.0f, Vector3(1.0f, 0.0f, 0.0f));
-	bool keypressed = true;
 
 	switch (toupper(key)) {
-	case '7':
-		_activa = !_activa;
-		std::cout << (_activa ? "[Practica5] Escena cargada : EjerciciosCuaterniones" : "[Practica5] Escena descargada : EjerciciosCuaterniones") << std::endl;
-		break;
-
 	case 'Q':
-		if (!_activa) break;
+	{
 		limpiar();
 		comprobarRotacion(1, 0, ejercicio1a(), PxQuat(PxPi / 6.0f, Vector3(1.0f, 0.0f, 0.0f)));
 		comprobarRotacion(1, 1, ejercicio1b(), PxQuat(PxPi / 3.0f, Vector3(0.0f, 1.0f, 0.0f)));
 		comprobarRotacion(1, 2, ejercicio1c(), PxQuat(PxPi, Vector3(0.0f, 0.0f, 1.0f)));
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 1" << std::endl;
 		break;
-
+	}
 	case 'E':
-		if (!_activa) break;
+	{
 		limpiar();
 		comprobarRotacion(2, 0, ejercicio2(), ROT_30_X);
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 2" << std::endl;
 		break;
-
+	}
 	case 'R':
-		if (!_activa) break;
+	{
 		limpiar();
 		comprobarRotacion(3, 0, ejercicio3(), ROT_30_X);
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 3" << std::endl;
 		break;
-
+	}
 	case 'T':
-		if (!_activa) break;
+	{
 		limpiar();
 		comprobarRotacion(4, 0, ejercicio4(), ROT_30_X);
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 4" << std::endl;
 		break;
-
+	}
 	case 'Y':
-		if (!_activa) break;
+	{
 		limpiar();
 		comprobarRotacion(5, 0, ejercicio5(), ROT_30_X);
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 5" << std::endl;
 		break;
-
+	}
 	case 'U':
-		if (!_activa) break;
+	{
 		limpiar();
 		comprobarRotacion(6, 0, ejercicio6(), PxQuat(PxPi / 4.0f, Vector3(0.0f, 0.0f, 1.0f)));
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 6" << std::endl;
 		break;
-
+	}
 	case 'I':
 	{
-		if (!_activa) break;
 		limpiar();
 		PxQuat esperado7 = PxQuat(50.0f * PxPi / 180.0f, Vector3(1.0f, 0.0f, 0.0f)) * PxQuat(25.0f * PxPi / 180.0f, Vector3(0.0f, 1.0f, 0.0f));
 		comprobarRotacion(7, 0, ejercicio7(), esperado7);
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 7" << std::endl;
 		break;
 	}
-
 	case 'O':
 	{
-		if (!_activa) break;
 		limpiar();
 		PxQuat esperado8 = PxQuat(50.0f * PxPi / 180.0f, Vector3(1.0f, 0.0f, 0.0f)) * PxQuat(25.0f * PxPi / 180.0f, Vector3(0.0f, 1.0f, 0.0f));
 		comprobarRotacion(8, 0, ejercicio8(), esperado8);
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 8" << std::endl;
 		break;
 	}
-
 	case 'P':
 	{
-		if (!_activa) break;
 		limpiar();
 		PxQuat q(0.0f, 0.22f, 0.0f, 0.98f); // x,y,z,w segun el constructor de PxQuat
 		Vector3 esperado9_1 = q.getNormalized().rotate(Vector3(10.0f, 20.0f, 30.0f));
@@ -184,13 +159,9 @@ bool EjerciciosCuaterniones::keyPress(unsigned char key)
 		std::cout << "[Practica5] Ejercicio Cuaterniones : Probando ejercicio 9" << std::endl;
 		break;
 	}
-
 	default:
-		keypressed = false;
 		break;
 	}
-
-	return keypressed && _activa;
 }
 
 PxQuat EjerciciosCuaterniones::ejercicio1a() {

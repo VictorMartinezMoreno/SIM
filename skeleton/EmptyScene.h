@@ -9,7 +9,7 @@ class EmptyScene : public Scene {
 public:
 	explicit EmptyScene(std::string name) : Scene(std::move(name)) {}
 
-	void init() override {
+	void init(physx::PxPhysics* physics, physx::PxScene* scene) override {
 		physx::PxShape* shape = CreateShape(physx::PxSphereGeometry(1.0f));
 
 		m_Atransform = physx::PxTransform(A);
@@ -34,7 +34,6 @@ public:
 			createVector(10, A, (B - A));
 		}
 	}
-
 
 	void createVector(unsigned int spheres, Vector3D<float> A, Vector3D<float> dir) {
 		clearAuxItems();
@@ -69,7 +68,6 @@ public:
 		m_renderItems.clear();
 		clearAuxItems();
 	}
-
 private:
 	Vector3D<float> A = Vector3D<float>(-8.0f, 1.0f, -8.0f);
 	Vector3D<float> B = Vector3D<float>(8.0f, 8.0f, 8.0f);

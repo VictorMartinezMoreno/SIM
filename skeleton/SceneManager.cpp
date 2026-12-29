@@ -14,7 +14,7 @@ void SceneManager::changeScene(const std::string& name) {
 
 // Realiza la transición a la escena pendiente: limpia la escena actual,
 // crea la nueva usando la fábrica y la inicializa.
-void SceneManager::applyPendingSceneChange() {
+void SceneManager::applyPendingSceneChange(physx::PxPhysics* physics, physx::PxScene* scene) {
     if (!m_hasPendingChange) return;
 
     if (m_currentScene) {
@@ -23,7 +23,7 @@ void SceneManager::applyPendingSceneChange() {
 
     m_currentScene = m_factories[m_pendingSceneName]();
     if (m_currentScene) {
-        m_currentScene->init();
+        m_currentScene->init(physics, scene);
         std::cout << "[SceneManager] Escena cargada: " << m_pendingSceneName << "\n";
     }
 
@@ -33,9 +33,9 @@ void SceneManager::applyPendingSceneChange() {
 
 // Llamada por frame: aplica el cambio pendiente antes de actualizar la escena
 // para evitar modificar la escena mientras está siendo usada.
-void SceneManager::update(double dt) {
+void SceneManager::update(double dt, physx::PxPhysics* physics, physx::PxScene* scene) {
     if (m_hasPendingChange) {
-        applyPendingSceneChange();
+        applyPendingSceneChange(physics, scene);
     }
 
     if (m_currentScene) {

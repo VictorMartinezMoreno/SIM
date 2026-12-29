@@ -10,7 +10,7 @@
 #include "Box.h"
 #include "Particle.h"
 
-void Scene4::init() {
+void Scene4::init(physx::PxPhysics* physics, physx::PxScene* scene) {
 	m_pFactory = new ParticleFactory(3000);
 
 	std::vector<ParticleFactory*> v = { m_pFactory };
@@ -37,7 +37,7 @@ void Scene4::update(double dt) {
 void Scene4::keyPress(unsigned char key, const physx::PxTransform& camera) {
 	if (key == 'r' || key == 'R') {
 		cleanup();
-		init();
+		init(nullptr, nullptr);
 	}
 	else if (key == 'z' || key == 'Z') grav->activate(!grav->isActive());
 	else if (key == 'x' || key == 'X') wind->activate(!wind->isActive());

@@ -4,6 +4,7 @@
 #include "../RenderUtils.hpp"
 #include "../core.hpp"
 #include "SolidoRigido.h"
+#include "../Scene.h"
 
 using namespace physx;
 
@@ -12,14 +13,19 @@ using namespace physx;
 // marcadores del ejercicio anterior) y comprueba la solucion de ese ejercicio: crea un solido con la
 // orientacion/posicion que devuelva vuestra funcion, en verde si es correcta y en rojo si no lo es (en ese
 // caso aparece ademas un solido semitransparente en la orientacion/posicion correcta).
-class EjerciciosCuaterniones {
+class EjerciciosCuaterniones : public Scene{
 public:
-	EjerciciosCuaterniones();
-	~EjerciciosCuaterniones();
+	explicit EjerciciosCuaterniones(std::string name) :
+		Scene(std::move(name)),
+		_physics(nullptr),
+		_scene(nullptr),
+		_marcadores() {
+	};
 
-	void init(PxPhysics* physics, PxScene* scene);
-	void cleanup();
-	bool keyPress(unsigned char key);
+	virtual void init(physx::PxPhysics* physics, physx::PxScene* scene) override;
+	virtual void cleanup() override;
+	virtual void update(double dt) override {}
+	virtual void keyPress(unsigned char key, const physx::PxTransform& cameraTransform) override;
 
 	// TODO: completa cada ejercicio (ver el enunciado de la Practica 5). Devuelve el cuaternion que da la solucion.
 	static PxQuat ejercicio1a();
@@ -43,8 +49,7 @@ protected:
 
 	void limpiar();
 
-	bool _activa;
-	PxPhysics* _physics;
-	PxScene* _scene;
+	physx::PxPhysics* _physics;
+	physx::PxScene* _scene;
 	std::vector<SolidoRigido*> _marcadores;
 };

@@ -1,21 +1,27 @@
 #pragma once
 #include "SolidoRigido.h"
 #include "SistemaSolidoRigido.h"
+#include "../Scene.h"
 
-class EscenaSolidosRigidos {
+class EscenaSolidosRigidos : public Scene {
 public:
-	EscenaSolidosRigidos();
-	~EscenaSolidosRigidos();
+	explicit EscenaSolidosRigidos(std::string name) :
+		Scene(std::move(name)),
+		_physics(nullptr),
+		_scene(nullptr),
+		_sistema(nullptr),
+		_suelo(nullptr),
+		_bloqueado(nullptr),
+		_bloqueadoInerciaManual(nullptr) {};
 
-	void init(PxPhysics* physics, PxScene* scene);
-	void update(float t);
-	void cleanup();
-	bool keyPress(unsigned char key);
+	virtual void init(physx::PxPhysics* physics, physx::PxScene* scene) override;
+	virtual void update(double dt) override;
+	virtual void cleanup() override;
+	virtual void keyPress(unsigned char key, const physx::PxTransform& cameraTransform) override;
 
 protected:
-	bool _activa;
-	PxPhysics* _physics;
-	PxScene* _scene;
+	physx::PxPhysics* _physics;
+	physx::PxScene* _scene;
 
 	SistemaSolidoRigido* _sistema;
 	SolidoRigido* _suelo;
