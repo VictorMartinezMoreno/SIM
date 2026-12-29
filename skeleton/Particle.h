@@ -21,6 +21,7 @@ public:
 	inline float getMass() const noexcept { return masaS; }
 	inline bool getStatic() const noexcept { return m_static; }
 	inline bool getInmortal() const noexcept { return m_inmortal; }
+	inline float getSize() const noexcept { return size; }
 
 
 	inline void setColor(Vector4 color) noexcept { this->color = color; }

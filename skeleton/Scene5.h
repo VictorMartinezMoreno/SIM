@@ -25,6 +25,7 @@ private:
 	ForceEmitter* wind1;
 	ForceEmitter* wind2;
 	ForceEmitter* gravity1;
+	ForceEmitter* liquid;
 
 	AnchoredSpringForceGenerator* spring;
 	SpringForceGenerator* spring2;
