@@ -51,16 +51,21 @@ bool EscenaSolidosRigidos::keyPress(unsigned char key)
 
 	case 'Z':
 		if (!_activa) break;
-		_sistema->activarGravedad(true);
-		std::cout << "[Practica5] Solidos Rigidos : Gravedad activada" << std::endl;
+		std::cout << "[Practica5] Solidos Rigidos : Gravedad " << (_sistema->toggleGravedad() ? "activada" : "desactivada") << std::endl;
 		break;
-
+	case 'Q':
+		if (!_activa) break;
+		std::cout << "[Practica5] Solidos Rigidos : Viento " << (_sistema->toggleViento() ? "activado" : "desactivado") << std::endl;
+		break;
+	case 'E':
+		if (!_activa) break;
+		std::cout << "[Practica5] Solidos Rigidos : Torbellino " << (_sistema->toggleTorbellino() ? "activado" : "desactivado") << std::endl;
+		break;
 	case 'X':
 		if (!_activa) break;
 		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(0.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f), 8.0f));
 		std::cout << "[Practica5] Solidos Rigidos : Caja Dinamica creada" << std::endl;
 		break;
-
 	case 'C':
 		if (!_activa) break;
 		delete _suelo;
@@ -96,8 +101,8 @@ bool EscenaSolidosRigidos::keyPress(unsigned char key)
 
 	case 'N':
 		if (!_activa || !_bloqueado) break;
-		_bloqueado->aplicarParPuro(Vector3(0.0f, 300.0f, 0.0f));
-		if (_bloqueadoInerciaManual) _bloqueadoInerciaManual->aplicarParPuro(Vector3(0.0f, 300.0f, 0.0f));
+		_bloqueado->aplicarParPuro(Vector3(100.0f, 100.0f, 100.0f));
+		if (_bloqueadoInerciaManual) _bloqueadoInerciaManual->aplicarParPuro(Vector3(100.0f, 100.0f, 100.0f));
 		break;
 
 	case 'M':
@@ -133,5 +138,5 @@ bool EscenaSolidosRigidos::keyPress(unsigned char key)
 		break;
 	}
 
-	return keypressed;
+	return keypressed && _activa;
 }

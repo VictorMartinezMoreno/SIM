@@ -10,6 +10,8 @@ public:
 
 	inline void setCentro(Vector3 c) { _centro = c; }
 	inline void setIntensidad(float i) { _intensidad = i; }
+	inline void setInwardPull(float i) { _inwardPull = i; }
+	inline void setK1(float k1) { _k1 = k1; }
 
 protected:
 	Vector3 _centro;

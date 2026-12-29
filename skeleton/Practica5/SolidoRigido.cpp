@@ -29,7 +29,13 @@ void SolidoRigido::bloquearTraslacion()
 
 Vector3 SolidoRigido::calcularInerciaCaja(float masa, Vector3 mitades)
 {
-	// TODO Actividad 2: usa la formula del cuboide solido del Anexo (a partir de las semi-medidas "mitades") para
-	// devolver el tensor de inercia (Ix,Iy,Iz). De momento devuelve un valor cualquiera para que compile.
-	return Vector3(1.0f, 1.0f, 1.0f);
+	const float
+		w = mitades.x * 2.0f, h = mitades.y * 2.0f, d = mitades.z * 2.0f,
+		factor = masa / 12.0f,
+
+		ix = factor * (h * h + d * d),
+		iy = factor * (w * w + d * d),
+		iz = factor * (w * w + h * h);
+
+	return Vector3(ix, iy, iz);
 }

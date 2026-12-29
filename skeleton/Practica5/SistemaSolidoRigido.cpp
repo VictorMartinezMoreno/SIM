@@ -12,6 +12,7 @@ SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _
 
 	_gravedadActiva = false;
 	_vientoActivo = false;
+	_torbellinoActivo = false;
 
 	_origen = Vector3(0.0f, 20.0f, 0.0f);
 	_velocidadMedia = Vector3(0.0f, 0.0f, 0.0f);
@@ -52,6 +53,7 @@ void SistemaSolidoRigido::agregar(SolidoRigido* solido)
 	_solidos.push_back(solido);
 	if (_gravedadActiva) _registro.addRegistry(&_gravedad, solido);
 	if (_vientoActivo) _registro.addRegistry(&_viento, solido);
+	if (_torbellinoActivo) _registro.addRegistry(&_torbellino, solido);
 }
 
 void SistemaSolidoRigido::activarGeneracion(bool activa)
@@ -64,22 +66,37 @@ void SistemaSolidoRigido::setDensidad(float densidad)
 	_densidad = densidad > 0.05f ? densidad : 0.05f;
 }
 
-void SistemaSolidoRigido::activarGravedad(bool activa)
-{
-	_gravedadActiva = activa;
+bool SistemaSolidoRigido::toggleGravedad() {
+	_gravedadActiva = !_gravedadActiva;
+	return _gravedadActiva;
 }
 
-void SistemaSolidoRigido::activarViento(bool activa, Vector3 vel)
-{
-	_vientoActivo = activa;
+bool SistemaSolidoRigido::toggleViento() {
+	_vientoActivo = !_vientoActivo;
+	return _vientoActivo;
+}
+
+bool SistemaSolidoRigido::toggleTorbellino() {
+	_torbellinoActivo = !_torbellinoActivo;
+	return _torbellinoActivo;
+}
+
+void SistemaSolidoRigido::configViento(Vector3 vel) {
 	_viento.setVelocidad(vel);
+}
+
+void SistemaSolidoRigido::configTorbellino(Vector3 centro, float intensidad, float inwardPull, float k1) {
+	_torbellino.setCentro(centro);
+	_torbellino.setIntensidad(intensidad);
+	_torbellino.setInwardPull(inwardPull);
+	_torbellino.setK1(k1);
 }
 
 void SistemaSolidoRigido::generadorSR()
 {
 	// Probad a cambiar estas dos constantes para ver como afecta.
 	const float media = 0.0f;
-	const float desviacion = 2.0f;
+	const float desviacion = 5.f;
 	std::normal_distribution<float> gauss(media, desviacion);
 
 	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng)) * 5.0f;

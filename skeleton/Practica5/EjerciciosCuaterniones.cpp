@@ -190,99 +190,180 @@ bool EjerciciosCuaterniones::keyPress(unsigned char key)
 		break;
 	}
 
-	return keypressed;
+	return keypressed && _activa;
 }
 
-// ------------------------------------------------------------------
-// TODO: implementad cada ejercicio. De momento devuelven la identidad (sin rotacion), por lo que se pintaran en rojo.
-// ------------------------------------------------------------------
+PxQuat EjerciciosCuaterniones::ejercicio1a() {
+	// Rotacion de 30 grados respecto al eje "x"
+	const float
+		a = PxPi / 6.0f,
+		cos = PxCos(a), sen = PxSin(a);
 
-PxQuat EjerciciosCuaterniones::ejercicio1a()
-{
-	// TODO: matriz de rotacion de 30 grados respecto al eje "x".
-	float a = PxPi / 6.0f; // 30 grados
-	PxMat33 m(Vector3(1.0f, 0.0f, 0.0f), Vector3(0.0f, 1.0f, 0.0f), Vector3(0.0f, 0.0f, 1.0f)); // Cambia la matriz a la que hayas calculado
+	const PxMat33 m(
+		Vector3(1.0f, 0.0f, 0.0f),
+		Vector3(0.0f, cos, sen),
+		Vector3(0.0f, -sen, cos)
+	);
 	return PxQuat(m);
 }
 
-PxQuat EjerciciosCuaterniones::ejercicio1b()
-{
-	// TODO: matriz de rotacion de 60 grados respecto al eje "y".
-	return PxQuat(PxIdentity); // Cambia PxIdentity por m cuando la tengas definida (ver ejemplo arriba)
+PxQuat EjerciciosCuaterniones::ejercicio1b() {
+	// Rotacion de 60 grados respecto al eje "y"
+	const float
+		a = PxPi / 3.0f,
+		cos = PxCos(a), sen = PxSin(a);
+
+	const PxMat33 m(
+		Vector3(cos, 0.0f, -sen),
+		Vector3(0.0f, 1.0f, 0.0f),
+		Vector3(sen, 0.0f, cos)
+	);
+	return PxQuat(m);
 }
 
 PxQuat EjerciciosCuaterniones::ejercicio1c()
 {
-	// TODO: matriz de rotacion de 180 grados respecto al eje "z".
-	return PxQuat(PxIdentity); // Cambia PxIdentity por m cuando la tengas definida (ver ejemplo arriba)
+	//matriz de rotacion de 180 grados respecto al eje "z".
+	const float
+		a = PxPi,
+		cos = PxCos(a), sen = PxSin(a);
+
+	const PxMat33 m(
+		Vector3(cos, sen, 0.0f),
+		Vector3(-sen, cos, 0.0f),
+		Vector3(0.0f, 0.0f, 1.0f)
+	);
+	return PxQuat(m);
 }
 
-PxQuat EjerciciosCuaterniones::ejercicio2()
-{
-	// TODO: angulos de Euler intrinsecos z-x-z equivalentes al ejercicio 1a.
-	float z1 = 0.0f, x = 0.0f, z2 = 0.0f; //Cambiar a los ángulos de rotación correspondientes
-	// Aquí los cuaterniones se definen como pares de rotación (w, (nx,ny,nz)) como los vistos en clase.
-	// Los ejes ya son los de la convencion Z-X-Z; PxQuat exige que el eje sea unitario incluso con angulo 0,
-	// por eso no pueden ser (0,0,0).
-	PxQuat qz1(z1, Vector3(0.0f, 0.0f, 1.0f));
-	PxQuat qx(x, Vector3(1.0f, 0.0f, 0.0f));
-	PxQuat qz2(z2, Vector3(0.0f, 0.0f, 1.0f));
-	// Si tenemos rotaciones intrínsecas z-x-z, la rotación final es qz1 * qx * qz2 (el orden de multiplicación es importante). 
+PxQuat EjerciciosCuaterniones::ejercicio2() {
+	// angulos de Euler intrinsecos z-x-z equivalentes al ejercicio 1a.
+	const float z1 = 0.0f, x = PxPi / 6.0f, z2 = 0.0f;
+
+	const PxQuat
+		qz1(z1, Vector3(0.0f, 0.0f, 1.0f)),
+		qx(x, Vector3(1.0f, 0.0f, 0.0f)),
+		qz2(z2, Vector3(0.0f, 0.0f, 1.0f));
+
 	return qz1 * qx * qz2;
 }
 
-PxQuat EjerciciosCuaterniones::ejercicio3()
-{
-	// TODO: eje y angulo de rotacion equivalentes al ejercicio 1a.
-	return PxQuat(PxIdentity); //Cambiar PxIdentity por el cuaternion definido.
+PxQuat EjerciciosCuaterniones::ejercicio3() {
+	//Eje y angulo de rotacion equivalentes al ejercicio 1a.
+	const float a = PxPi / 6.0f;
+	const Vector3 eje(1.0f, 0.0f, 0.0f);
+
+	return PxQuat(a, eje);
 }
 
-PxQuat EjerciciosCuaterniones::ejercicio4()
-{
-	// TODO: cuaternion (calculado a mano con la formula del angulo mitad) equivalente al ejercicio 1a.
+PxQuat EjerciciosCuaterniones::ejercicio4() {
+	// cuaternion (calculado a mano con la formula del angulo mitad) equivalente al ejercicio 1a.
 	// En este ejercicio construiremos el cuaternión usando directamente la definición de cuaternión.
 	// PxQuat(q.x, q.y, q.z, cos(theta/2.0f))
-	return PxQuat(PxIdentity); //Cambiar PxIdentity por el cuaternion definido.
+	const float
+		a = (PxPi / 6.0f) / 2.f,
+		sen = PxSin(a), cos = PxCos(a);
+
+	//theta = 30 grados
+	//eje = (1, 0, 0)
+	//q = (xsin(theta/2), ysin(theta/2), zsin(theta/2), cos(theta/2))
+	return PxQuat(sen, 0.0f, 0.0f, cos);
 }
 
-PxQuat EjerciciosCuaterniones::ejercicio5()
-{
-	// TODO: angulos de Euler intrinsecos z-y-z equivalentes al ejercicio 1a (Ver ejercicio 2)
-	return PxQuat(PxIdentity); //Cambiar PxIdentity por el cuaternion definido.
+PxQuat EjerciciosCuaterniones::ejercicio5() {
+	//angulos de Euler intrinsecos z-y-z equivalentes al ejercicio 1a (Ver ejercicio 2)
+	const float //Desbloqueamos giro en X usando el eje en el que se hacen dos rotaciones para hacer una y luego deshacerla
+		z1 = -PxPi / 2.0f,
+		y = PxPi / 6.0f,
+		z2 = PxPi / 2.0f;
+
+	const PxQuat
+		qz1(z1, Vector3(0.0f, 0.0f, 1.0f)),
+		qy(y, Vector3(0.0f, 1.0f, 0.0f)),
+		qz2(z2, Vector3(0.0f, 0.0f, 1.0f));
+
+	return qz1 * qy * qz2;
 }
 
-PxQuat EjerciciosCuaterniones::ejercicio6()
-{
-	// TODO: cuaternion equivalente a la matriz de rotacion R del enunciado.
+PxQuat EjerciciosCuaterniones::ejercicio6() {
+	// cuaternion equivalente a la matriz de rotacion R del enunciado.
 	// Una forma de hacerlo sería construir directamente un cuaternión con dicha matriz de rotación como en el ejercicio 1.
 	// Sin embargo en este ejercicio el objetivo es calcular el cuaternión a mano y luego comprobarlo aquí.
 	// PxQuat(q.x, q.y, q.z, cos(theta/2.0f))
-	return PxQuat(PxIdentity); //Cambiar PxIdentity por el cuaternion definido.
+
+	const float //theta = 45 grados
+		a = (PxPi / 4.0f) / 2.f,
+		sen = PxSin(a), cos = PxCos(a);
+
+	return PxQuat(0.0f, 0.0f, sen, cos);
 }
 
 PxQuat EjerciciosCuaterniones::ejercicio7()
 {
-	// TODO: matriz de rotacion extrinseca: 25 grados respecto al eje "y" seguido de 50 grados respecto al eje "x".
+	// matriz de rotacion extrinseca: 25 grados respecto al eje "y" seguido de 50 grados respecto al eje "x".
 	// Viendo los apuntes una matriz de rotación extrínsica es equivalente a R' = R2*R1
 	// Definir las matrices de rotación como el Ejercicio 1 y luego:
 	// PxMat33 mTotal = m2 * m1; //Usar mTotal para construir el cuaternión final.
-	return PxQuat(PxIdentity);
+	const float
+		a1 = PxPi / 7.2f, // 25 grados
+		sen1 = PxSin(a1), cos1 = PxCos(a1),
+		a2 = PxPi / 3.6f, // 50 grados
+		sen2 = PxSin(a2), cos2 = PxCos(a2);
+
+	const PxMat33
+		m1 //Rotación en Y
+		(
+			Vector3(cos1, 0.0f, -sen1),
+			Vector3(0.0f, 1.0f, 0.0f),
+			Vector3(sen1, 0.0f, cos1)
+		),
+		m2 //Rotación en X
+		(
+			Vector3(1.0f, 0.0f, 0.0f),
+			Vector3(0.0f, cos2, sen2),
+			Vector3(0.0f, -sen2, cos2)
+		);
+
+	return PxQuat(m2 * m1);
 }
 
 PxQuat EjerciciosCuaterniones::ejercicio8()
 {
-	// TODO: cuaternion que representa la misma rotacion que el ejercicio 7.
-	return PxQuat(PxIdentity);
+	// cuaternion que representa la misma rotacion que el ejercicio 7.
+	const float
+		a1 = PxPi / 14.4f, // 25/2 grados
+		sen1 = PxSin(a1), cos1 = PxCos(a1),
+		a2 = PxPi / 7.2f, // 50/2 grados
+		sen2 = PxSin(a2), cos2 = PxCos(a2);
+
+	const PxQuat
+		q1(0.0f, sen1, 0.f, cos1),
+		q2(sen2, 0.f, 0.f, cos2);
+
+	return q2 * q1;
 }
 
 Vector3 EjerciciosCuaterniones::ejercicio9_1()
 {
-	// TODO: donde queda P=(10,20,30) tras rotarlo con el cuaternion Q=(0.98,0,0.22,0) del enunciado (w,x,y,z).
-	return Vector3(0.0f, 0.0f, 0.0f); //Devolver P rotado
+	// donde queda P=(10,20,30) tras rotarlo con el cuaternion Q=(0.98,0,0.22,0) del enunciado (w,x,y,z).
+	PxQuat q(0.0f, 0.22f, 0.0f, 0.98f);
+	q.normalize(); // Asegura que sea un cuaternión de rotación unitario para minimizar resultados posibles
+
+	Vector3 P(10.0f, 20.0f, 30.0f);
+	return q.rotate(P);
 }
 
 Vector3 EjerciciosCuaterniones::ejercicio9_2()
 {
-	// TODO: donde queda P=(0,0,0) tras la misma rotacion? Piensa por que pasa esto.
-	return Vector3(0.0f, 0.0f, 0.0f); //Devolver P rotado
+	//donde queda P=(0,0,0) tras la misma rotacion? Piensa por que pasa esto.
+	//Sí le afecta a su orientación local (el objeto rota sobre sí mismo),
+	//pero como una rotación pura siempre ocurre respecto al origen de coordenadas
+	//y el punto está justo encima del eje de giro, su posición no cambia.
+	//
+	//Para trasladarlo sobre C hay simplemente que trasladar el sistema, rotar y volverlo a trasladar al inicio. (Restando a C nuestra posición para obtener la posición relativa).
+	PxQuat q(0.0f, 0.22f, 0.0f, 0.98f);
+	q.normalize();
+
+	Vector3 P(0.0f, 0.0f, 0.0f);
+	return q.rotate(P);
 }
